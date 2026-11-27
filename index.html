@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>موضوعات حضوری</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="bg-blobs">
+      <div class="blob blob-1"></div>
+      <div class="blob blob-2"></div>
+      <div class="blob blob-3"></div>
+    </div>
+
+    <div class="container">
+      <header class="hero">
+        <h1>موضوعات صحبت حضوری</h1>
+        <p class="subtitle">
+          اینجا هر چی می‌خوایم حضوری بگیم رو یادداشت می‌کنیم تا یادمون نره
+        </p>
+        <div id="presenceBar" class="presence-bar"></div>
+      </header>
+
+      <div class="layout">
+        <!-- ستون راست: فرم + فیلتر -->
+        <aside class="sidebar">
+          <div class="card form-card">
+            <h2>✨ موضوع جدید</h2>
+            <div class="form-grid">
+              <input id="title" placeholder="عنوان موضوع..." />
+              <textarea
+                id="description"
+                placeholder="توضیحات (اختیاری)..."
+              ></textarea>
+              <input id="userName" placeholder="اسم تو..." />
+              <button id="addBtn">
+                <span>اضافه کن</span>
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                >
+                  <line x1="12" y1="5" x2="12" y2="19" />
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="card toolbar">
+            <div class="search-box">
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.5"
+                stroke-linecap="round"
+              >
+                <circle cx="11" cy="11" r="8" />
+                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              </svg>
+              <input id="searchInput" placeholder="جستجو..." />
+            </div>
+            <div class="filters">
+              <button class="filter-btn active" data-filter="all">همه</button>
+              <button class="filter-btn" data-filter="pending">
+                در انتظار
+              </button>
+              <button class="filter-btn" data-filter="done">انجام شده</button>
+            </div>
+            <span id="resultCount" class="result-count"></span>
+          </div>
+          <button id="printBtn" class="print-btn">
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+              stroke-linecap="round"
+            >
+              <polyline points="6 9 6 2 18 2 18 9" />
+              <path
+                d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"
+              />
+              <rect x="6" y="14" width="12" height="8" />
+            </svg>
+            <span>خروجی PDF / پرینت</span>
+          </button>
+        </aside>
+
+        <!-- ستون چپ: لیست موضوعات -->
+        <main class="main-content">
+          <div id="topicsList" class="topics-list"></div>
+        </main>
+      </div>
+    </div>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
